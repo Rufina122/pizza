@@ -1,4 +1,5 @@
 ﻿import { useState } from 'react'
+const assetUrl = (path) => import.meta.env.BASE_URL + path.replace(/^\/+/, '')
 
 const pizzas = [
   { name: 'Italian', description: 'Filling: onion, potato, tomato, mushrooms, cheese, olives, meat...', price: '8,35', imageScale: 0.989, image: '/assets/figma/menu/italian.png' },
@@ -47,12 +48,12 @@ function Hero({ onOrder }) {
   return (
     <section className="hero" id="home">
       <div className="hero-copy">
-        <h1>The Fastest<br />Delivery<br />Pizza <img className="hero-lightning" src="/assets/figma/hero/lightning.svg" alt="" /></h1>
+        <h1>The Fastest<br />Delivery<br />Pizza <img className="hero-lightning" src={assetUrl("/assets/figma/hero/lightning.svg")} alt="" /></h1>
         <p>We will deliver juicy pizza for your family in 30 minutes. If the courier is late — pizza is free!</p>
         <div className="hero-video">
           <span className="eyebrow">Cooking process:</span>
           <div className="video-thumb">
-            <img src='/assets/figma/hero/process.png' alt="Pizza cooking process" />
+            <img src={assetUrl('/assets/figma/hero/process.png')} alt="Pizza cooking process" />
             <span className="play">▶</span>
           </div>
         </div>
@@ -62,9 +63,9 @@ function Hero({ onOrder }) {
         </div>
       </div>
       <div className="hero-art">
-        <img src='/assets/figma/hero/main.png' alt="Freshly baked pizza" />
-        <img className="hero-sticker" src="/assets/figma-11.png" alt="" />
-        <img className="fries-sticker" src="/assets/figma-08.png" alt="" />
+        <img src={assetUrl('/assets/figma/hero/main.png')} alt="Freshly baked pizza" />
+        <img className="hero-sticker" src={assetUrl("/assets/figma-11.png")} alt="" />
+        <img className="fries-sticker" src={assetUrl("/assets/figma-08.png")} alt="" />
       </div>
     </section>
   )
@@ -79,7 +80,7 @@ function PizzaCard({ pizza, onAdd }) {
   const [quantity, setQuantity] = useState(1)
   return (
     <article className="pizza-card">
-      <div className="pizza-photo"><img src={pizza.image} alt={pizza.name} style={{ "--pizza-scale": pizza.imageScale }} loading="lazy" /></div>
+      <div className="pizza-photo"><img src={assetUrl(pizza.image)} alt={pizza.name} style={{ "--pizza-scale": pizza.imageScale }} loading="lazy" /></div>
       <h3>{pizza.name}</h3>
       <p>{pizza.description}</p>
       <div className="sizes" aria-label="Choose pizza size">
@@ -115,7 +116,7 @@ function MenuSection({ onAdd }) {
 
 function PopularSection({ onAdd }) {
   return <section className="section popular-section">
-    <div className="popular-banner" style={{ backgroundImage: `linear-gradient(90deg,rgba(18,8,1,.45),rgba(18,8,1,.28)),url('/assets/figma/menu/popular-banner.png')` }}>
+    <div className="popular-banner" style={{ backgroundImage: 'linear-gradient(90deg,rgba(18,8,1,.45),rgba(18,8,1,.28)),url(' + assetUrl('/assets/figma/menu/popular-banner.png') + ')' }}>
       <h2>MOST POPULAR PIZZA</h2>
     </div>
     <PizzaGrid items={pizzas.slice(4)} onAdd={onAdd} />
@@ -123,16 +124,15 @@ function PopularSection({ onAdd }) {
 }
 
 function EventCard({ event }) {
-  return <article className={`event-card ${event.layout}`} style={{ backgroundImage: `linear-gradient(90deg,rgba(18,8,1,.78),rgba(18,8,1,.12)),url(${event.image})` }}>
+  return <article className={"event-card " + event.layout} style={{ backgroundImage: 'linear-gradient(90deg,rgba(18,8,1,.78),rgba(18,8,1,.12)),url(' + assetUrl(event.image) + ')' }}>
     <h3>{event.title}</h3><a href="#contact">More</a>
   </article>
 }
-
 function EventsSection() {
   return <section className="section events-section" id="events">
-    <img className="event-egg" src="/assets/figma/events/egg-bacon.png" alt="" />
-    <img className="event-burrito" src="/assets/figma/events/burrito.png" alt="" />
-    <img className="event-coffee" src="/assets/figma/events/coffee-cup.png" alt="" />
+    <img className="event-egg" src={assetUrl("/assets/figma/events/egg-bacon.png")} alt="" />
+    <img className="event-burrito" src={assetUrl("/assets/figma/events/burrito.png")} alt="" />
+    <img className="event-coffee" src={assetUrl("/assets/figma/events/coffee-cup.png")} alt="" />
     <div className="events-grid">
       {events.map((event) => <EventCard key={event.title} event={event} />)}
       <div className="events-heading"><SectionTitle centered={false}>Events</SectionTitle><p>There are regular events in our pizzeria that will allow you to eat delicious food for a lower price!</p></div>
@@ -151,11 +151,11 @@ function AboutSection() {
           { image: '/assets/figma/about/pizza-overlap.png', name: 'Vegetable pizza', className: 'about-pizza-overlap' },
           { image: '/assets/figma/about/pizza-center.png', name: 'Mushroom pizza', className: 'about-pizza-center' },
           { image: '/assets/figma/about/pizza-right.png', name: 'Pepperoni pizza', className: 'about-pizza-right' },
-        ].map((pizza) => <div key={pizza.className} className={"about-pizza " + pizza.className}><img src={pizza.image} alt={pizza.name} loading="lazy" /></div>)}
+        ].map((pizza) => <div key={pizza.className} className={"about-pizza " + pizza.className}><img src={assetUrl(pizza.image)} alt={pizza.name} loading="lazy" /></div>)}
       </div>
       <p>The kitchen of each point is at least 400–500 sq. m, hundreds of employees, smoothly performing work in order to receive / prepare / form / deliver customer orders on time.</p>
     </div>
-    <div className="about-art"><img src='/assets/figma/about/main-pizza.png' alt="Pizza from our kitchen" loading="lazy" /><img className="about-slice" src="/assets/figma-11.png" alt="" /><img className="about-fries" src="/assets/figma-08.png" alt="" /></div>
+    <div className="about-art"><img src={assetUrl('/assets/figma/about/main-pizza.png')} alt="Pizza from our kitchen" loading="lazy" /><img className="about-slice" src={assetUrl("/assets/figma-11.png")} alt="" /><img className="about-fries" src={assetUrl("/assets/figma-08.png")} alt="" /></div>
   </section>
 }
 
